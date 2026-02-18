@@ -1,0 +1,13 @@
+# Activar el motor de reescritura de URLs de Apache
+RewriteEngine On
+
+# Condición 1: la URL solicitada NO corresponde a un archivo físico existente
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Condición 2: la URL solicitada NO corresponde a un directorio físico existente
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Si ambas condiciones se cumplen: redirigir internamente todo al index.php
+# QSA: conservar los parámetros GET de la URL original
+# L: esta es la última regla, no seguir procesando más reglas
+RewriteRule ^(.*)$ index.php [QSA,L]

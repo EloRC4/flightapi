@@ -1,0 +1,26 @@
+# GET todos los productos
+curl -s http://flightapi.local/productos | python3 -m json.tool
+
+# GET por ID existente
+curl -s http://flightapi.local/productos/1 | python3 -m json.tool
+
+# GET por ID inexistente -> 404
+curl -s -w "\nHTTP Status: %{http_code}\n" http://flightapi.local/productos/999
+
+# POST crear producto
+curl -s -X POST http://flightapi.local/productos \
+  -d "nombre=Monitor+4K&descripcion=27+pulgadas+UHD&precio=349.99&categoria=Monitores&stock=15" \
+  | python3 -m json.tool
+
+# POST sin campo obligatorio -> 422
+curl -s -w "\nHTTP Status: %{http_code}\n" -X POST http://flightapi.local/productos \
+  -d "descripcion=SinNombre"
+
+# DummyJSON
+curl -s http://flightapi.local/sync/dummyjson | python3 -m json.tool
+
+# Tipo de cambio
+curl -s http://flightapi.local/servicios/tipo-cambio | python3 -m json.tool
+
+# Estadísticas
+curl -s http://flightapi.local/estadisticas | python3 -m json.tool

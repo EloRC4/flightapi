@@ -1,0 +1,10 @@
+{
+    "name": "mi/flightapi",
+    "type": "project",
+    "require": {
+        "flightphp/core": "^3.18",
+        "php-ai/php-ml": "^0.10.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
